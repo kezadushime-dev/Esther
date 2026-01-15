@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esther Uwababyeyi | Full Stack Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS STYLES */
+        :root {
+            --bg-color: #0f0f0f;
+            --text-color: #ffffff;
+            --accent-color: #2ecc71; 
+            --card-bg: #1a1a1a;
+            --nav-bg: rgba(15, 15, 15, 0.95);
+            --secondary-text: #b0b0b0;
+        }
+
+        .light-theme {
+            --bg-color: #f9f9f9;
+            --text-color: #1a1a1a;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(249, 249, 249, 0.95);
+            --secondary-text: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.4s, color 0.4s;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            border: 2px solid var(--accent-color);
+            padding: 5px 12px;
+            border-radius: 50%;
+        }
+
+        .logo span { color: var(--accent-color); }
+
+        nav ul { display: flex; list-style: none; align-items: center; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--accent-color); }
+
+        #theme-toggle {
+            background: none;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        /* Layout */
+        section { padding: 80px 10%; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 2.5rem; margin-bottom: 40px; text-align: center; }
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(46, 204, 113, 0.1) 0%, transparent 70%);
+        }
+
+        /* Profile Image Styles */
+        .profile-img-main {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .about-flex {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .about-img {
+            width: 300px;
+            border-radius: 15px;
+            filter: grayscale(30%);
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+        .project-card:hover { border-color: var(--accent-color); transform: translateY(-5px); }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .blog-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border-bottom: 4px solid var(--accent-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .blog-card h3 { margin-bottom: 10px; color: var(--accent-color); }
+        .blog-card p { font-size: 0.95rem; color: var(--secondary-text); margin-bottom: 20px; }
+        .date { font-size: 0.8rem; opacity: 0.6; margin-bottom: 10px; display: block; }
+
+        /* Video Section */
+        .video-wrapper {
+            max-width: 320px;
+            margin: 0 auto;
+            border: 5px solid var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .video-container { position: relative; padding-bottom: 177.78%; height: 0; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* Footer */
+        footer { text-align: center; padding: 60px; background: var(--card-bg); }
+        .clock { font-family: monospace; opacity: 0.6; margin-top: 20px; }
+
+        @media (max-width: 768px) { 
+            nav ul { display: none; }
+            .about-flex { flex-direction: column; text-align: center; }
+            .about-img { width: 100%; }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <nav>
+        <div class="logo">E<span>S</span></div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><button id="theme-toggle">Mode</button></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <img src="WhatsApp Image 2026-01-15 at 23.01.14.jpeg" alt="Esther Uwababyeyi" class="profile-img-main">
+        <p style="color:var(--accent-color); font-weight:bold;">Full Stack Developer</p>
+        <h1 style="font-size: 3.5rem;">I Am <span style="color:var(--accent-color)">Esther Uwababyeyi.</span></h1>
+        <p style="max-width: 600px; opacity:0.8;">Bridging the gap between financial precision and software innovation.</p>
+        <a href="#contact" style="margin-top:25px; padding:12px 30px; border: 2px solid var(--accent-color); color:var(--accent-color); text-decoration:none; border-radius:30px; font-weight:bold;">Contact Me</a>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <h2>Elevator Pitch</h2>
+            <div class="about-flex">
+                <img src="WhatsApp Image 2026-01-15 at 23.01.14.jpeg" alt="Working" class="about-img">
+                <p style="font-size: 1.15rem; line-height: 1.8;">
+                    "Hi, I'm <strong>Esther Uwababyeyi</strong>. My background is in Accounting, where I was recognized in high school for being the top problem-solver for complex financial questions. I’ve realized that the same logic I used to balance books is exactly what’s needed to build robust software. I’m now a Full-Stack Developer who loves building end-to-end applications. I'm a big believer in teamwork and collaboration, and I’m looking to join a team where I can use my analytical background to build reliable, user-focused products."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="background: rgba(0,0,0,0.15);">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>LedgerLogic</h3>
+                    <p>Automated bookkeeping engine using React and Express. Precise calculations for modern SMEs.</p>
+                </div>
+                <div class="project-card">
+                    <h3>SwiftAudit</h3>
+                    <p>Python-based data scraper that identifies anomalies in transaction history files.</p>
+                </div>
+                <div class="project-card">
+                    <h3>EstherPay</h3>
+                    <p>A mobile-responsive payment UI designed with focus on clean UX and financial security.</p>
+                </div>
+                <div class="project-card">
+                    <h3>AlgoTrade</h3>
+                    <p>A small-scale trading simulator used to demonstrate API integration and live data fetching.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="video">
+        <div class="container">
+            <h2>Video Introduction</h2>
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/7xNXebIapE0" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" style="background: rgba(0,0,0,0.15);">
+        <div class="container">
+            <h2>Tech Insights & Blog</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div>
+                        <span class="date">Jan 10, 2026</span>
+                        <h3>Debits, Credits, and Divs</h3>
+                        <p>How the strict rules of accounting prepared me for the world of syntax and error-handling.</p>
+                    </div>
+                    <a href="#" style="color:var(--accent-color); font-weight:bold; text-decoration:none;">Read Post →</a>
+                </div>
+                <div class="blog-card">
+                    <div>
+                        <span class="date">Dec 28, 2025</span>
+                        <h3>Clean Code vs. Clean Books</h3>
+                        <p>Why "Technical Debt" is just as dangerous as financial debt in the long run.</p>
+                    </div>
+                    <a href="#" style="color:var(--accent-color); font-weight:bold; text-decoration:none;">Read Post →</a>
+                </div>
+                <div class="blog-card">
+                    <div>
+                        <span class="date">Dec 15, 2025</span>
+                        <h3>The Full-Stack Mindset</h3>
+                        <p>Designing accessible frontends while optimizing complex SQL databases.</p>
+                    </div>
+                    <a href="#" style="color:var(--accent-color); font-weight:bold; text-decoration:none;">Read Post →</a>
+                </div>
+                <div class="blog-card">
+                    <div>
+                        <span class="date">Nov 30, 2025</span>
+                        <h3>Teamwork in Tech</h3>
+                        <p>Software is a team sport. I share my experiences collaborating with other developers.</p>
+                    </div>
+                    <a href="#" style="color:var(--accent-color); font-weight:bold; text-decoration:none;">Read Post →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h2>Let's Work Together</h2>
+            <a href="mailto:Uwababyeyi.esther@gmail.com" style="color:var(--accent-color); font-size:1.5rem; text-decoration:none; font-weight:bold;">Uwababyeyi.esther@gmail.com</a>
+            <p id="live-clock" class="clock"></p>
+            <p style="margin-top:20px; opacity:0.4;">&copy; 2026 Esther Uwababyeyi</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById('theme-toggle');
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            themeBtn.innerText = document.body.classList.contains('light-theme') ? 'Dark' : 'Light';
+        });
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').innerText = "Developer Precision Time: " + now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
